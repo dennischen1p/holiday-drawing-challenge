@@ -4,6 +4,7 @@ import { deleteBlobs, sniffImageType, uploadDrawing } from "@/lib/blob";
 import { query } from "@/lib/db";
 import { hasBlob, hasDatabase } from "@/lib/env";
 import { getGame, registerPlayer } from "@/lib/game";
+import { imageLink } from "@/lib/sign";
 import { configErrorJson, errorJson, handleRouteError, json } from "@/lib/http";
 import { cleanName, cleanTitle, isAllowedEmail, normalizeEmail } from "@/lib/text";
 
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
   noStore();
   const missing: string[] = [];
   if (!hasDatabase()) missing.push("DATABASE_URL");
-  if (!hasBlob()) missing.push("BLOB_READ_WRITE_TOKEN");
+  if (!hasBlob()) missing.push("BLOB");
   if (missing.length) return configErrorJson(missing);
 
   try {
@@ -68,12 +69,12 @@ export async function POST(req: Request) {
 
     // The UNIQUE(email) constraint is the real guard against double submissions.
     const inserted = await query<{ id: number; image_url: string; title: string; created_at: string | Date }>(
-      `INSERT INTO submissions (email, name, title, image_url, blob_pathname)
-       SELECT $1::text, $2::text, $3::text, $4::text, $5::text
+      `INSERT INTO submissions (email, name, title, image_url, blob_pathname, image_access)
+       SELECT $1::text, $2::text, $3::text, $4::text, $5::text, $6::text
         WHERE EXISTS (SELECT 1 FROM game WHERE id = 1 AND phase = 'submitting')
        ON CONFLICT (email) DO NOTHING
        RETURNING id, image_url, title, created_at`,
-      [email, name, title, blob.url, blob.pathname],
+      [email, name, title, blob.url, blob.pathname, blob.access],
     );
 
     const row = inserted[0];
@@ -91,7 +92,7 @@ export async function POST(req: Request) {
       ok: true,
       submission: {
         id: Number(row.id),
-        imageUrl: row.image_url,
+        imageUrl: imageLink(Number(row.id)),
         title: row.title,
         createdAt: new Date(row.created_at).toISOString(),
       },

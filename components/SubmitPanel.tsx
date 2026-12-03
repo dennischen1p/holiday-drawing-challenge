@@ -139,7 +139,7 @@ export default function SubmitPanel({ player, mySubmission, blobReady, submissio
       </p>
       {!blobReady && (
         <div className="notice notice-error" role="alert">
-          Image storage is not connected yet. Connect Blob in Vercel (Storage tab), then redeploy. See README.
+          Image storage is not connected yet. Connect a Blob store to this project in Vercel (Storage tab), then redeploy. See README.
         </div>
       )}
 

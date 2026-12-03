@@ -71,6 +71,7 @@ const SCHEMA_STATEMENTS: string[] = [
      created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
    )`,
   `CREATE INDEX IF NOT EXISTS votes_submission_id_idx ON votes (submission_id)`,
+  `ALTER TABLE submissions ADD COLUMN IF NOT EXISTS image_access TEXT NOT NULL DEFAULT 'public'`,
   `CREATE TABLE IF NOT EXISTS players (
      email     TEXT PRIMARY KEY,
      name      TEXT NOT NULL,
@@ -79,7 +80,7 @@ const SCHEMA_STATEMENTS: string[] = [
 ];
 
 // Postgres errors that just mean "another request created it at the same moment".
-const ALREADY_EXISTS_CODES = new Set(["42P07", "42710", "23505"]);
+const ALREADY_EXISTS_CODES = new Set(["42P07", "42710", "23505", "42701"]);
 
 async function createSchema(): Promise<void> {
   for (const statement of SCHEMA_STATEMENTS) {

@@ -255,7 +255,7 @@ export default function AdminPanel({ onGameChanged }: Props) {
           </p>
           {!status.blobReady && (
             <div className="notice notice-error">
-              Image storage is not connected. Connect Blob in Vercel (Storage tab), then redeploy. See README.
+              Image storage is not connected. Connect a Blob store to this project in Vercel (Storage tab), then redeploy. See README.
             </div>
           )}
 

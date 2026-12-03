@@ -3,6 +3,7 @@ import { BONUSLY_AMOUNT, BONUSLY_HASHTAG, DEFAULT_PROMPT, GAME_TITLE } from "./c
 import { query } from "./db";
 import { hasBlob } from "./env";
 import { deleteBlobs } from "./blob";
+import { imageLink } from "./sign";
 import { emailUsername } from "./text";
 import type {
   AdminEntry,
@@ -148,7 +149,7 @@ export async function getPublicState(email: string): Promise<PublicState> {
 
   const mine = mineRows[0];
   const mySubmission: MySubmission | null = mine
-    ? { id: Number(mine.id), imageUrl: mine.image_url, title: mine.title, createdAt: toIso(mine.created_at) }
+    ? { id: Number(mine.id), imageUrl: imageLink(Number(mine.id)), title: mine.title, createdAt: toIso(mine.created_at) }
     : null;
   const myVote = voteRows[0] ? Number(voteRows[0].submission_id) : null;
 
@@ -179,7 +180,7 @@ export async function getPublicState(email: string): Promise<PublicState> {
   const toItem = (s: SubmissionRow): GalleryItem => ({
     id: s.id,
     number: numbers.get(s.id) ?? 0,
-    imageUrl: s.image_url,
+    imageUrl: imageLink(s.id),
     title: s.title,
     isMine: s.email === email,
     name: revealed ? s.name : null,
@@ -207,7 +208,7 @@ export async function getPublicState(email: string): Promise<PublicState> {
       const winner: WinnerInfo = {
         id: w.id,
         number: numbers.get(w.id) ?? 0,
-        imageUrl: w.image_url,
+        imageUrl: imageLink(w.id),
         title: w.title,
         name: w.name,
         votes: w.votes,
@@ -237,7 +238,7 @@ export async function getAdminStatus(): Promise<AdminStatus> {
       name: s.name,
       email: s.email,
       title: s.title,
-      imageUrl: s.image_url,
+      imageUrl: imageLink(s.id),
       votes: s.votes,
       createdAt: toIso(s.created_at),
     }));
@@ -252,7 +253,7 @@ export async function getAdminStatus(): Promise<AdminStatus> {
         email: w.email,
         title: w.title,
         votes: w.votes,
-        imageUrl: w.image_url,
+        imageUrl: imageLink(w.id),
         bonuslySent: game.bonusly_sent,
         bonuslyMessage: bonuslyMessage(w.email, w.title),
       };

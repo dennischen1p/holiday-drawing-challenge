@@ -13,6 +13,9 @@ CREATE TABLE IF NOT EXISTS submissions (
   CONSTRAINT submissions_email_unique UNIQUE (email)
 );
 
+-- 'private' or 'public', depending on the kind of Blob store the image was saved in.
+ALTER TABLE submissions ADD COLUMN IF NOT EXISTS image_access TEXT NOT NULL DEFAULT 'public';
+
 CREATE TABLE IF NOT EXISTS game (
   id                   INTEGER PRIMARY KEY CHECK (id = 1),
   phase                TEXT NOT NULL DEFAULT 'submitting'

@@ -65,9 +65,9 @@ You don't need to create tables. The game creates them by itself the first time 
 
 ## Step 4: Add image storage (Blob)
 
-1. Still on the **Storage** tab, click **Create Database** (or **Create**), then choose **Blob** and click **Continue**.
-2. Give it any name and click **Create**.
-3. **Connect it to your project** (keep all environments checked). Vercel adds the `BLOB_READ_WRITE_TOKEN` setting automatically.
+1. Still on the **Storage** tab, click **Create Database** (or **Create Storage**), then choose **Blob** and click **Continue**.
+2. Give it any name. **Private** or **Public** both work (Private is recommended: images can only be opened through the game). Click **Create**.
+3. **Connect it to your project** (keep Production and Preview checked). You don't need to tick any extra checkbox. Vercel adds a setting called `BLOB_STORE_ID`, and the game uses it automatically.
 
 ---
 
@@ -142,7 +142,7 @@ Which options you see depends on your Vercel plan. If the protection you want is
 | What you see | What to do |
 | --- | --- |
 | "The database is not connected" | Do Step 3, then Step 5 (Redeploy). Make sure the custom prefix was left empty. |
-| "Image storage is not connected" | Do Step 4, then Step 5 (Redeploy). |
+| "Image storage is not connected" | Check the Blob store shows your project under **Connected Projects** (Step 4), then do Step 5 (Redeploy). The warning only goes away after a new deployment. |
 | "The organizer key is not set" | Add `ADMIN_KEY` under Settings then Environment Variables, then Redeploy. |
 | "That organizer key is not correct" | Check for typos or extra spaces. You can view or change the value under Settings then Environment Variables (Redeploy after changing it). |
 | The build fails on Vercel | Check that `package.json` is at the top level of the repository, not inside a subfolder. |
@@ -154,6 +154,7 @@ Which options you see depends on your Vercel plan. If the protection you want is
 ## For developers
 
 - Next.js 14 (App Router), TypeScript, plain CSS. Neon Postgres via `@neondatabase/serverless`, images in Vercel Blob via `@vercel/blob`.
+- Blob auth: works with OIDC (`BLOB_STORE_ID`, the Vercel default) or `BLOB_READ_WRITE_TOKEN`, and with private or public stores (`@vercel/blob` 2.3+). Uploads try private first, then public; set `BLOB_ACCESS=private|public` to force one. Images are always served through `/api/image` with a signed link, so raw Blob URLs never reach the browser.
 - Environment variables: see `.env.example`. Run locally with `npm install`, then `npm run dev`.
 - `schema.sql` documents the tables. They are created automatically on the first request (`lib/db.ts`).
 - Player identity is the lowercased email. One submission per email is enforced by `UNIQUE (email)`; one vote per email by the `voter_email` primary key.
