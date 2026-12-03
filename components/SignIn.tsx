@@ -38,7 +38,7 @@ export default function SignIn({ onSignIn }: Props) {
         <p className="eyebrow eyebrow-dark">1Password holiday fun</p>
         <h1 className="signin-title">{GAME_TITLE}</h1>
         <p className="signin-lead">
-          Draw something festive, upload a photo of it, then vote for your favorite. The winner gets 15 Bonusly.
+          Draw something festive, upload a photo of it, then vote for your favorite.
         </p>
         <form className="signin-form" onSubmit={submit} noValidate>
           <label className="field-label field-label-dark" htmlFor="signin-name">
