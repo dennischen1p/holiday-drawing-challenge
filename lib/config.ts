@@ -1,7 +1,7 @@
 // Game settings. Change these if you want to customize the game.
 
 /** Default drawing prompt. The organizer can change it on the page; the saved prompt wins. */
-export const DEFAULT_PROMPT = "Draw Santa on his day off";
+export const DEFAULT_PROMPT = "Draw Senad running the North Pole’s year-end close while the elves panic";
 
 export const GAME_TITLE = "Holiday Drawing Challenge";
 
