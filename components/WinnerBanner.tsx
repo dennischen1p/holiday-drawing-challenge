@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import { BONUSLY_AMOUNT } from "@/lib/config";
 import type { WinnerInfo } from "@/lib/types";
 
 interface Props {
@@ -29,7 +28,6 @@ export default function WinnerBanner({ winner, onOpen }: Props) {
         <p className="winner-meta">
           Drawing {winner.number} &middot; {winner.votes === 1 ? "1 vote" : `${winner.votes} votes`}
         </p>
-        <span className="bonusly-badge">+{BONUSLY_AMOUNT} Bonusly</span>
       </div>
     </section>
   );
